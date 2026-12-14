@@ -70,9 +70,11 @@ export const documentsApi = {
     });
     return res.data;
   },
-  async getJobStatus(jobId: string): Promise<IngestionJobStatus> {
-    const res = await apiClient.get<IngestionJobStatus>(`/documents/jobs/${jobId}`);
-    return res.data;
+  async getJobStatus(jobId: string): Promise<IngestionJobStatus | null> {
+    const res = await apiClient.get<IngestionJobStatus>(`/documents/jobs/${jobId}`, {
+      validateStatus: (status) => (status >= 200 && status < 300) || status === 404,
+    });
+    return res.status === 404 ? null : res.data;
   },
   async getSuggestions(id: number, refresh = false): Promise<SuggestedQuestionItem[]> {
     const res = await apiClient.get<{ suggestions: SuggestedQuestionItem[] }>(

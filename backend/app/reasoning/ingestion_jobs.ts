@@ -1,5 +1,5 @@
 /**
- * Real-time In-Memory Ingestion Job Tracker.
+ * SQLite-backed ingestion job tracker.
  *
  * Tracks genuine backend ingestion stage transitions (`received`,
  * `text_extraction`, `fact_identification`, `entity_identification`,
@@ -8,6 +8,7 @@
  * simulated client timers.
  */
 import type { IngestionJobStatus, IngestionStageKey } from '../db/models.ts';
+import { getDb } from '../db/database.ts';
 
 const STAGE_PROGRESS: Record<IngestionStageKey, { progress: number; defaultMessage: string }> = {
   received: { progress: 10, defaultMessage: 'Document received and validated' },
@@ -20,8 +21,6 @@ const STAGE_PROGRESS: Record<IngestionStageKey, { progress: number; defaultMessa
   ready: { progress: 100, defaultMessage: 'Knowledge extraction complete' },
   error: { progress: 100, defaultMessage: 'Ingestion failed' },
 };
-
-const jobs = new Map<string, IngestionJobStatus>();
 
 export function createIngestionJob(jobId: string, filename: string): IngestionJobStatus {
   const now = new Date().toISOString();
@@ -36,7 +35,23 @@ export function createIngestionJob(jobId: string, filename: string): IngestionJo
     error_reason: null,
     updated_at: now,
   };
-  jobs.set(jobId, status);
+  getDb()
+    .prepare(
+      `INSERT OR REPLACE INTO ingestion_jobs
+        (job_id, filename, stage, progress, message, completed_stages, document_id, error_reason, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      status.job_id,
+      status.filename,
+      status.stage,
+      status.progress,
+      status.message,
+      JSON.stringify(status.completed_stages),
+      status.document_id,
+      status.error_reason,
+      status.updated_at,
+    );
   pruneOldJobs();
   return status;
 }
@@ -47,7 +62,7 @@ export function updateIngestionJob(
   options?: { message?: string; documentId?: number | null; errorReason?: string | null },
 ): void {
   if (!jobId) return;
-  const existing = jobs.get(jobId);
+  const existing = getIngestionJob(jobId);
   if (!existing) return;
 
   const completed = new Set<IngestionStageKey>(existing.completed_stages);
@@ -59,7 +74,7 @@ export function updateIngestionJob(
   }
 
   const meta = STAGE_PROGRESS[stage];
-  jobs.set(jobId, {
+  const updated: IngestionJobStatus = {
     ...existing,
     stage,
     progress: meta.progress,
@@ -68,17 +83,60 @@ export function updateIngestionJob(
     document_id: options?.documentId !== undefined ? options.documentId : existing.document_id,
     error_reason: options?.errorReason !== undefined ? options.errorReason : existing.error_reason,
     updated_at: new Date().toISOString(),
-  });
+  };
+  getDb()
+    .prepare(
+      `UPDATE ingestion_jobs
+       SET stage = ?, progress = ?, message = ?, completed_stages = ?, document_id = ?,
+           error_reason = ?, updated_at = ?
+       WHERE job_id = ?`,
+    )
+    .run(
+      updated.stage,
+      updated.progress,
+      updated.message,
+      JSON.stringify(updated.completed_stages),
+      updated.document_id,
+      updated.error_reason,
+      updated.updated_at,
+      updated.job_id,
+    );
 }
 
 export function getIngestionJob(jobId: string): IngestionJobStatus | null {
-  return jobs.get(jobId) || null;
+  const row = getDb()
+    .prepare(
+      `SELECT job_id, filename, stage, progress, message, completed_stages, document_id, error_reason, updated_at
+       FROM ingestion_jobs WHERE job_id = ?`,
+    )
+    .get(jobId) as
+    | {
+        job_id: string;
+        filename: string;
+        stage: IngestionStageKey;
+        progress: number;
+        message: string;
+        completed_stages: string;
+        document_id: number | null;
+        error_reason: string | null;
+        updated_at: string;
+      }
+    | undefined;
+
+  if (!row) return null;
+  return {
+    ...row,
+    completed_stages: JSON.parse(row.completed_stages) as IngestionStageKey[],
+  };
 }
 
 function pruneOldJobs(): void {
-  if (jobs.size <= 100) return;
-  const keys = Array.from(jobs.keys());
-  for (let i = 0; i < keys.length - 100; i++) {
-    jobs.delete(keys[i]);
-  }
+  getDb().exec(`
+    DELETE FROM ingestion_jobs
+    WHERE job_id NOT IN (
+      SELECT job_id FROM ingestion_jobs
+      ORDER BY updated_at DESC
+      LIMIT 100
+    )
+  `);
 }

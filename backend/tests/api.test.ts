@@ -29,7 +29,8 @@ test('API endpoints support upload -> list -> get -> segments -> forward-chain -
     const form = new FormData();
     form.append('file', new Blob([pdfBytes], { type: 'application/pdf' }), 'marie_curie.pdf');
 
-    const uploadRes = await fetch(`${baseUrl}/api/documents/upload`, {
+    const jobId = 'api_test_ingestion_job';
+    const uploadRes = await fetch(`${baseUrl}/api/documents/upload?job_id=${jobId}`, {
       method: 'POST',
       body: form,
     });
@@ -42,6 +43,12 @@ test('API endpoints support upload -> list -> get -> segments -> forward-chain -
     assert.equal(uploadJson.status, 'ready');
     assert.ok(uploadJson.forward_chaining.inferred_count >= 1);
     const docId = uploadJson.document_id;
+
+    const jobRes = await fetch(`${baseUrl}/api/documents/jobs/${jobId}`);
+    assert.equal(jobRes.status, 200);
+    const jobJson = (await jobRes.json()) as { stage: string; document_id: number };
+    assert.equal(jobJson.stage, 'ready');
+    assert.equal(jobJson.document_id, docId);
 
     // 2. List documents
     const listRes = await fetch(`${baseUrl}/api/documents`);

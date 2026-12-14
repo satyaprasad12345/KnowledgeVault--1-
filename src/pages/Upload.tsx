@@ -94,6 +94,7 @@ export default function Upload() {
     pollTimerRef.current = window.setInterval(async () => {
       try {
         const status = await documentsApi.getJobStatus(jobId);
+        if (!status) return;
         setStage(status.stage);
         setProgress((prev) => Math.max(prev, status.progress));
         setStageMessage(status.message);
@@ -102,7 +103,7 @@ export default function Upload() {
           stopPolling();
         }
       } catch {
-        // Job may not yet be registered on first tick; ignore transient 404
+        // The upload request may still be reaching the server.
       }
     }, 180);
   }

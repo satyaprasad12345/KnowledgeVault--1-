@@ -156,6 +156,18 @@ export function initSchema(db: DatabaseSync): void {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS ingestion_jobs (
+      job_id TEXT PRIMARY KEY,
+      filename TEXT NOT NULL,
+      stage TEXT NOT NULL,
+      progress INTEGER NOT NULL,
+      message TEXT NOT NULL,
+      completed_stages TEXT NOT NULL DEFAULT '[]',
+      document_id INTEGER,
+      error_reason TEXT,
+      updated_at TEXT NOT NULL
+    );
+
     -- Indexes on all foreign keys and lookup columns (Section 5)
     CREATE INDEX IF NOT EXISTS idx_documents_status ON documents(status);
     CREATE INDEX IF NOT EXISTS idx_segments_doc ON text_segments(document_id);
