@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --kv-bg: #11152F;
+    --kv-surface: #1B2045;
+    --kv-surface-elevated: #252B5A;
+    --kv-border: #303A70;
+    --kv-yellow: #7C83E8;
+    --kv-yellow-bright: #9DA5FF;
+    --kv-green: #2ECC71;
+    --kv-green-bright: #34D399;
+    --kv-text: #F0F2FF;
+    --kv-muted: #AEB4D4;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--kv-bg);
+    color: var(--kv-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@property --animated-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.animated-gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.animated-gradient-border::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+      from var(--animated-border-angle),
+      #F5FDFF,
+      #EFFFF8,
+      #F5FFE8,
+      #FFFDF0,
+      #EEFAFF
+    );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.animated-gradient-border:hover::before {
+  opacity: 1;
+  animation: gradient-border-spin 3s linear infinite;
+}
+
+@keyframes gradient-border-spin {
+  to {
+    --animated-border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient-border:hover::before {
+    animation: none;
+  }
+}
+
+/* Subtle architectural dot grid for canvas viewports and graphics */
+.kv-grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #11152F;
+}
+::-webkit-scrollbar-thumb {
+  background: #343C78;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #46518A;
+}

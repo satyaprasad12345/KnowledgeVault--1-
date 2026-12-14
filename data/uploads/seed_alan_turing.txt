@@ -1,0 +1,15 @@
+Alan Turing was born in 1912 in London.
+London is located in England.
+England is part of United Kingdom.
+United Kingdom is located in Europe.
+Alan Turing is a mathematician.
+Alan Turing is a computer scientist.
+Alan Turing studied at University of Cambridge.
+University of Cambridge is located in Cambridge.
+Cambridge is located in England.
+Alan Turing works at Bletchley Park.
+Bletchley Park is located in England.
+Alan Turing developed the Turing machine.
+Alan Turing discovered the Entscheidungsproblem limits.
+Alan Turing won the Smith Prize in 1936.
+Codebreaking research caused faster Allied victory.

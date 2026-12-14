@@ -1,0 +1,6 @@
+{
+  "name": "InfoAI",
+  "description": "Symbolic-AI Document Question Answering System using knowledge representation, rule-based extraction, forward and backward chaining inference, and keyword indexing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

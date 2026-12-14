@@ -1,0 +1,18 @@
+Washington, D.C. is the capital of the United States.
+Paris is the capital of France.
+Tokyo is the capital of Japan.
+The United States is located in North America.
+France is located in Europe.
+Japan is located in Asia.
+The Eiffel Tower is located in Paris.
+Mount Everest is located in Nepal.
+Nepal is located in Asia.
+Mount Everest is the tallest mountain in the world.
+Albert Einstein is a physicist.
+Albert Einstein was born in 1879 in Ulm.
+Ulm is located in Germany.
+Germany is located in Europe.
+Albert Einstein developed the theory of relativity.
+Thomas Edison is an inventor.
+Thomas Edison invented the light bulb.
+The Amazon River is located in South America.

@@ -1,0 +1,5 @@
+Ravi is a student.
+Ravi studies Artificial Intelligence.
+Ravi attends ABC University.
+ABC University is located in Bangalore.
+Ravi is in his second year.
