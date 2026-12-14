@@ -245,23 +245,23 @@ export default function Upload() {
           animate={{ opacity: 1, y: 0 }}
           className="rounded-[22px] border border-[#39458A] bg-gradient-to-r from-[#252C62] via-[#343B72] to-[#242B5C] px-9 py-9 shadow-[0_16px_40px_rgba(5,8,30,0.12)]"
         >
-          <h1 className="max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-[#ECEEFF] sm:text-[32px]">
+          <h1 className="mx-auto max-w-3xl text-center font-display text-3xl font-bold leading-tight tracking-tight text-[#ECEEFF] sm:text-[32px]">
             Your documents. Your questions. Instant insights.
           </h1>
-          <p className="mt-5 text-[15px] text-[#C4C8EA]">
+          <p className="mt-5 text-center text-[15px] text-[#C4C8EA]">
             Upload a PDF, Word document, or image, ask questions, summarize, and extract key information.
           </p>
           <button
             type="button"
             onClick={() => navigate('/qa')}
-            className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#7883D7]/70 bg-[#6E78C4]/20 px-4 py-2 text-sm font-semibold text-[#C7CCFF] transition-colors hover:border-[#AAB1FF] hover:bg-[#6E78C4]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AAB1FF]"
+            className="mx-auto mt-7 flex w-fit items-center gap-2 rounded-full border border-[#7883D7]/70 bg-[#6E78C4]/20 px-4 py-2 text-sm font-semibold text-[#C7CCFF] transition-colors hover:border-[#AAB1FF] hover:bg-[#6E78C4]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#AAB1FF]"
           >
             <Zap className="h-4 w-4 fill-current" />
             AI Analysis
           </button>
         </motion.section>
 
-        <div className="mx-auto mt-12 w-full max-w-2xl">
+        <div className="mt-12 w-full">
           <section>
             <h2 className="flex items-center justify-center gap-3 text-center font-display text-2xl font-bold">
               <FolderOpen className="h-7 w-7 text-[#E5C24A]" />
