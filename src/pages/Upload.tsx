@@ -261,9 +261,9 @@ export default function Upload() {
           </button>
         </motion.section>
 
-        <div className="mt-12 max-w-2xl">
+        <div className="mx-auto mt-12 w-full max-w-2xl">
           <section>
-            <h2 className="flex items-center gap-3 font-display text-2xl font-bold">
+            <h2 className="flex items-center justify-center gap-3 text-center font-display text-2xl font-bold">
               <FolderOpen className="h-7 w-7 text-[#E5C24A]" />
               Upload your document
             </h2>
@@ -279,14 +279,14 @@ export default function Upload() {
                 setDragging(false);
                 validateAndSelectFile(event.dataTransfer.files?.[0] || null);
               }}
-              className={`animated-gradient-border mt-6 flex min-h-[164px] flex-col justify-center rounded-[14px] border border-dashed px-5 py-5 transition-colors ${
+              className={`animated-gradient-border mt-6 flex min-h-[164px] flex-col items-center justify-center rounded-[14px] border border-dashed px-5 py-5 text-center transition-colors ${
                 dragging
                   ? 'border-[#AAB1FF] bg-[#303967]'
                   : 'border-[#3E4A86] bg-[#171A3A]/35 hover:border-[#7883D7] hover:bg-[#202650]/60'
               }`}
             >
               <p className="text-sm font-semibold text-[#DDE0F7]">Drag your file here or browse</p>
-              <div className="mt-5 flex items-center gap-4">
+              <div className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-4">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -304,28 +304,30 @@ export default function Upload() {
                   <UploadCloud className="h-4 w-4" />
                   Upload
                 </button>
-                <span className="text-sm text-[#AEB4D4]">
+                <span className="max-w-full break-all text-sm text-[#AEB4D4]">
                   {selectedFile ? selectedFile.name : '200MB per file · PDF, DOCX, PNG, JPG'}
                 </span>
               </div>
             </div>
 
-            <p className="mt-10 text-sm text-[#CDD2F0]">
+            <p className="mt-10 text-center text-sm text-[#CDD2F0]">
               Supported formats: PDF, DOCX, PNG, JPG, JPEG, WEBP
             </p>
 
-            <button
-              type="button"
-              onClick={handleUpload}
-              disabled={busy}
-              className="animated-gradient-border mt-5 inline-flex items-center gap-2 rounded-xl border border-[#7C83E8] bg-[#7C83E8] px-5 py-3 text-sm font-semibold text-[#11152F] transition-colors hover:border-[#C7CCFF] hover:bg-[#9DA5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7CCFF] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
-              Ingest &amp; Extract Facts
-            </button>
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={handleUpload}
+                disabled={busy}
+                className="animated-gradient-border inline-flex items-center gap-2 rounded-xl border border-[#7C83E8] bg-[#7C83E8] px-5 py-3 text-sm font-semibold text-[#11152F] transition-colors hover:border-[#C7CCFF] hover:bg-[#9DA5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7CCFF] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
+                Ingest &amp; Extract Facts
+              </button>
+            </div>
 
             {validationError && (
-              <p role="alert" className="mt-3 text-sm font-medium text-red-400">
+              <p role="alert" className="mt-3 text-center text-sm font-medium text-red-400">
                 {validationError}
               </p>
             )}
