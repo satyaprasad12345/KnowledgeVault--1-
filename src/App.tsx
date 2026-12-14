@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { AppProvider } from './store/AppContext';
 import { Sidebar } from './components/Sidebar';
@@ -39,6 +39,41 @@ function BackToUploadOnBrowserBack() {
   return null;
 }
 
+function AppRoutes() {
+  const { pathname } = useLocation();
+  const hasSidebar = pathname !== '/upload' && pathname !== '/qa';
+
+  return (
+    <>
+      <Sidebar />
+      <div className={hasSidebar ? 'lg:pl-64' : ''}>
+        <ErrorBoundary>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/upload" replace />} />
+              <Route path="/upload" element={<Upload />} />
+              <Route path="/documents" element={<DocumentLibrary />} />
+              <Route path="/viewer" element={<DocumentViewer />} />
+              <Route path="/viewer/:id" element={<DocumentViewer />} />
+              <Route path="/kb" element={<KnowledgeBaseExplorer />} />
+              <Route path="/qa" element={<QAChat />} />
+              <Route path="/inference" element={<InferenceVisualizer />} />
+              <Route path="/graph" element={<Navigate to="/kb" replace />} />
+              <Route path="/analytics" element={<Navigate to="/kb" replace />} />
+              <Route path="/history" element={<Navigate to="/documents" replace />} />
+              <Route path="/settings" element={<Navigate to="/upload" replace />} />
+              <Route path="/methodology" element={<Navigate to="/inference" replace />} />
+              <Route path="/reasoning" element={<Navigate to="/inference" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+      <ToastContainer />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -46,31 +81,7 @@ export default function App() {
         <BrowserRouter>
           <BackToUploadOnBrowserBack />
           <div className="min-h-screen bg-[#11152F] text-[#F0F2FF]">
-            <Sidebar />
-            <div className="lg:pl-64">
-              <ErrorBoundary>
-                <Suspense fallback={<PageFallback />}>
-                  <Routes>
-                    <Route path="/" element={<Navigate to="/upload" replace />} />
-                    <Route path="/upload" element={<Upload />} />
-                    <Route path="/documents" element={<DocumentLibrary />} />
-                    <Route path="/viewer" element={<DocumentViewer />} />
-                    <Route path="/viewer/:id" element={<DocumentViewer />} />
-                    <Route path="/kb" element={<KnowledgeBaseExplorer />} />
-                    <Route path="/qa" element={<QAChat />} />
-                    <Route path="/inference" element={<InferenceVisualizer />} />
-                    <Route path="/graph" element={<Navigate to="/kb" replace />} />
-                    <Route path="/analytics" element={<Navigate to="/kb" replace />} />
-                    <Route path="/history" element={<Navigate to="/documents" replace />} />
-                    <Route path="/settings" element={<Navigate to="/upload" replace />} />
-                    <Route path="/methodology" element={<Navigate to="/inference" replace />} />
-                    <Route path="/reasoning" element={<Navigate to="/inference" replace />} />
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                  </Routes>
-                </Suspense>
-              </ErrorBoundary>
-            </div>
-            <ToastContainer />
+            <AppRoutes />
           </div>
         </BrowserRouter>
       </AppProvider>
